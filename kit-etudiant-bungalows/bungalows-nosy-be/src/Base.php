@@ -30,7 +30,7 @@ final class Base
         $db->exec(file_get_contents(self::RACINE . '/schema.sql'));
         return $db;
     }
-
+ 
     private static function connexion(string $dsn): PDO
     {
         $db = new PDO($dsn);
