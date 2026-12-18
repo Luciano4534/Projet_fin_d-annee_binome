@@ -18,9 +18,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 14:30 | 1 | Ajout de la validation de la demande R1/R3/R4 (`src/ValidationDemande.php`) |  | Cas 5 date invalide ; cas 6 départ = arrivée ; cas 7 > 30 nuits ; cas 8 arrivée passée | Date invalide renvoyée seule |
-| 2 | 18/12 14:45 | 1 | Ajout des contrôles adulte/capacité/bungalow inexistant dans la validation |  | Cas 1 capacité 3>2 ; cas 3 capacité 5>4 ; cas 4 adulte manquant | Durée/adulte/capacité cumulables |
-| 3 | 18/12 15:00 | 1 | Ajout de la route `POST /devis` dans `public/index.php` (validation + appel disponibilité) |  | Cas 2,12,14,15 : demande acceptable ; cas 9-11,13 : indisponible | Disponibilité vérifiée seulement si demande valide |
+| 1 | | | | | | |
+| 2 | | | | | | |
+| 3 | | | | | | |
 
 ## Relectures croisées
 

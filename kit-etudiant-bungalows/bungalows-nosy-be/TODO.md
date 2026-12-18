@@ -22,22 +22,22 @@
 
 ## Niveau 1 : disponibilité et validation
 
-- [ ] **Ensemble** : compléter à la main le tableau des chevauchements et répondre à la **Q1** dans `NOTES.md`
-- [ ] **ETU004302** : validation de la demande, avec les classes dans `src/`
-  - [ ] R1 : vraies dates `AAAA-MM-JJ`, arrivée pas dans le passé (le jour même est permis), départ strictement après l'arrivée
-  - [ ] R3 : capacité (`adultes + ceil(enfants/2)`)
-  - [ ] R4 : 30 nuits maximum, au moins 1 adulte
-  - [ ] Bungalow inexistant refusé
-  - [ ] Date invalide : seul ce refus s'affiche. Refus durée, adulte et capacité : cumulables
-- [ ] **ETU003881** : disponibilité (R2)
-  - [ ] Une seule requête SQL de comptage des conflits, paramètres liés, sans boucle PHP
-  - [ ] Uniquement les réservations `CONFIRMEE`, et les fermetures bloquent comme des réservations
-  - [ ] Paramètre optionnel « ignorer la réservation X »
-  - [ ] Condition : `debut < fin_autre AND fin > debut_autre`
-- [ ] **Ensemble** : route `POST /devis` (niveau 1) qui affiche les refus ou « demande acceptable »
-- [ ] Tester les **15 jeux d'essai** (date du jour = 2026-12-18), la date invalide avec `curl`
-- [ ] **Q2** dans `NOTES.md`
-- [ ] Relecture croisée, puis étiquette `niveau-1` et `git push --tags`
+- [x] **Ensemble** : compléter à la main le tableau des chevauchements et répondre à la **Q1** dans `NOTES.md`
+- [x] **ETU004302** : validation de la demande, avec les classes dans `src/`
+  - [x] R1 : vraies dates `AAAA-MM-JJ`, arrivée pas dans le passé (le jour même est permis), départ strictement après l'arrivée
+  - [x] R3 : capacité (`adultes + ceil(enfants/2)`)
+  - [x] R4 : 30 nuits maximum, au moins 1 adulte
+  - [x] Bungalow inexistant refusé
+  - [x] Date invalide : seul ce refus s'affiche. Refus durée, adulte et capacité : cumulables
+- [x] **ETU003881** : disponibilité (R2)
+  - [x] Une seule requête SQL de comptage des conflits, paramètres liés, sans boucle PHP
+  - [x] Uniquement les réservations `CONFIRMEE`, et les fermetures bloquent comme des réservations
+  - [x] Paramètre optionnel « ignorer la réservation X »
+  - [x] Condition : `debut < fin_autre AND fin > debut_autre`
+- [x] **Ensemble** : route `POST /devis` (niveau 1) qui affiche les refus ou « demande acceptable »
+- [x] Tester les **15 jeux d'essai** (date du jour = 2026-12-18), la date invalide avec `curl`
+- [x] **Q2** dans `NOTES.md`
+- [x] Relecture croisée, puis étiquette `niveau-1` et `git push --tags`
 
 ## Niveau 2 : tarification
 
