@@ -18,12 +18,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | 18/12 14h00 | 1 | Disponibilité (R2) : requête SQL de conflit + paramètre ignorer réservation | `55b268b` | Ylang 14→16/01/2027 refus ; Ylang 16→18/01/2027 accepté ; Vanille fermeture 02→04/03 refus, arrivée 08/03 accepté | 1 seule requête (COUNT réservations CONFIRMEE + fermetures), sans boucle PHP |
-| 2 | 18/12 14:45 | 1 | Ajout des contrôles adulte/capacité/bungalow inexistant dans la validation |  | Cas 1 capacité 3>2 ; cas 3 capacité 5>4 ; cas 4 adulte manquant | Durée/adulte/capacité cumulables |
-| 3 | 18/12 15:00 | 1 | Ajout de la route `POST /devis` dans `public/index.php` (validation + appel disponibilité) |  | Cas 2,12,14,15 : demande acceptable ; cas 9-11,13 : indisponible | Disponibilité vérifiée seulement si demande valide |
-| 4 | 18/12 16:00 | 2 | Ajout des saisons et du prix nuit (R5, R6) dans `src/Tarif.php` |  | Vanille 180000 (04/02), 216000 (05/02 ven.), 324000 (16/07 ven.) | Arrondi entier `+5000/10000` |
-| 5 | 18/12 16:20 | 2 | Ajout du séjour minimal R7 dans `src/Tarif.php` |  | 24→27/12 refus (5 nuits) ; 14→16/07 refus (3 nuits) ; 20→23/12 accepté | Règle Noël prioritaire sur haute saison |
-| 6 | 18/12 16:40 | 2 | Intégration R7 dans `POST /devis` (refus R2/R7 cumulables) |  | Cas min séjour + indisponibilité vérifiés manuellement | R7 contrôlé seulement si demande valide |
+| 1 | 18/12 13h00 | 1 | R2 : disponibilité (1 seule requête SQL, CONFIRMEE + fermetures, option ignorer réservation) | `55b268b` | Ylang 14->16/01 refus ; 16->18/01 accepté ; Vanille fermeture 02->04/03 refus | Pas de boucle PHP |
+| 2 | 18/12 13h50 | 2 | R8 : remise longue durée (10% dès 7 nuits, 15% dès 14 nuits) |  | Cas B (7 nuits) => remise 10% (106 560 Ar) | Calcul avec entiers |
+| 3 | 18/12 14h00 | 2 | R9 : remise fidélité en SQL (email normalisé, séjours terminés CONFIRMEE), pas en haute saison |  | rakoto = 2 séjours, faly = 5 ; cas D haute saison => pas de fidélité | LOWER(TRIM(email)) |
+| 4 | 18/12 14h10 | 2 | R10 : prendre la remise la plus forte (si égalité, longue durée) |  | Cas G : 15% garde la priorité sur 8% | Comparaison simple |
+| 5 | 18/12 14h20 | 2 | R11 : taxe séjour (2 000 Ar / adulte / nuit, sur les 7 premières nuits) |  | Cas B : 2 adultes x 7 nuits = 28 000 Ar | Enfants non comptés |
+| 6 | 18/12 14h30 | 2 | R12 : acompte (30% du net arrondi au millier supérieur, max = net ; net entier si arrivée < 7 jours) |  | Cas B : acompte 288 000 Ar | Arrondi au millier supérieur |
 
 ## Relectures croisées
 
