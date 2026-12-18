@@ -67,13 +67,13 @@
   - [x] Suppression logique : statut `ANNULEE`, enregistrement de la pénalité, du remboursement et de la date
   - [x] Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ
   - [x] Route `POST /annuler/@id`
-- [ ] **ETU003881** : réservation sûre
-  - [ ] R15 : `BEGIN IMMEDIATE`, vérification de disponibilité et insertion, puis `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
-  - [ ] Enregistrer net, taxe et acompte (considéré comme versé)
-  - [ ] Route `POST /reserver` (refait tous les contrôles et le devis)
-  - [ ] Script `concurrence.php` avec deux connexions : (a) double réservation sans verrou, (b) seconde demande refusée avec la méthode protégée
-- [ ] Tester les 3 annulations de Rakoto et les 4 de haute saison (Vanille 10 → 15 août 2027)
-- [ ] Tester : double annulation, annulation à la date de départ, recréation après annulation, double réservation, séjours annulés ou futurs non comptés (R9)
+- [x] **ETU003881** : réservation sûre
+  - [x] R15 : `BEGIN IMMEDIATE`, vérification de disponibilité et insertion, puis `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
+  - [x] Enregistrer net, taxe et acompte (considéré comme versé)
+  - [x] Route `POST /reserver` (refait tous les contrôles et le devis)
+  - [x] Script `concurrence.php` avec deux connexions : (a) double réservation sans verrou, (b) seconde demande refusée avec la méthode protégée
+- [x] Tester les 3 annulations de Rakoto et les 4 de haute saison (Vanille 10 → 15 août 2027)
+- [x] Tester : double annulation, annulation à la date de départ, recréation après annulation, double réservation, séjours annulés ou futurs non comptés (R9)
 - [ ] **Q5, Q6 et Q7** dans `NOTES.md`
 - [ ] Relecture croisée, puis étiquette `niveau-3` et push
 
@@ -83,13 +83,3 @@
 - [ ] **ETU003881** : `bonus-declencheur.sql` (TRIGGER `CHEVAUCHEMENT`) et démonstration avec 2 `INSERT` directs
 - [ ] Question bonus : le déclencheur rend-il `BEGIN IMMEDIATE` inutile ?
 
-## Livraison finale
-
-- [ ] `NOTES.md` complet : répartition, architecture, **5 cas limites minimum** (exigence, cas, décision, vérification), table de décision, Q1 à Q7, **un bogue instructif**
-- [ ] 4 captures d'écran : un devis, un refus, une réservation, une annulation
-- [ ] Chaque journal de bord est complet (hash, relectures croisées, étiquettes)
-- [ ] Chaque journal IA est complet (déclaration et bilan personnel)
-- [ ] Les hash de chaque journal correspondent à des commits de son auteur, visibles en ligne
-- [ ] Tout est **poussé** avant la clôture (`git push` et `git push --tags`)
-- [ ] Vérifier le dépôt en navigation privée, puis envoyer son adresse à l'enseignant
-- [ ] Chacun peut expliquer et modifier **tout** le code en séance
