@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | Date | Outil (nom, version si connue) | Ce que j'ai demandé | Réponse gardée / modifiée / rejetée | Ce que j'ai modifié | Comment j'ai vérifié | Hash du commit |
-|| 2026-12-18 | Claude/Codex | Aide pour structurer `ValidationDemande` (R1/R3/R4) et la route POST /devis niveau 1 | <gardée/modifiée/rejetée> | <ex. messages de refus, ordre des contrôles, noms> | `php -l` + 15 cas `curl` (date du jour 2026-12-18), dont date invalide `2027-02-30` | <hash7> |
+|| 2026-12-18 | Claude/Codex | Aide pour structurer `ValidationDemande` (R1/R3/R4) et la route POST /devis niveau 1 | <gardée/modifiée/rejetée> | <ex. messages de refus, ordre des contrôles, noms> | `php -l` + 15 cas `curl` (date du jour 2026-12-18), dont date invalide `2027-02-30` | 83baad0 |
 
 Si vous n'avez pas utilisé d'IA :
 | 2 | | | | | | | |
