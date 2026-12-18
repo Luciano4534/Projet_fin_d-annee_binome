@@ -20,14 +20,17 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 14h00 | Claude | Comprendre la condition de chevauchement de deux périodes (R2) | Gardée | Aucune | Vérifiée avec le tableau des 4 cas du TP | `55b268b` |
-| 2 | 14h10 | Codex | Écrire la requête SQL de disponibilité (CONFIRMEE + fermetures, paramètre ignorer) en une seule requête | Gardée | Ajustement des noms de paramètres | Script PHP en mémoire : bornes fermeture, ignore réservation, ANNULEE non bloquante | `55b268b` |
+| 2 | 14h10 | Codex | Écrire la requête SQL de disponibilité (CONFIRMEE + fermetures, paramètre ignorer) en une seule requête | Gardée | Ajustement des noms de paramètres | Script PHP en mémoire : chevauchements, bornes fermeture, ignore réservation, ANNULEE non bloquante | `55b268b` |
 | 3 | 14h20 | Claude | Vérifier les cas limites (arrivée = jour de départ, réouverture, date invalide) | Gardée | Aucune | Tests manuels via formulaire + cas du TP | `55b268b` |
+| 4 | 14h35 | Claude | Expliquer comment calculer la remise longue durée R8 | Gardée | Aucune | Test : 7 nuits => 10%, 14 nuits => 15% |  |
+| 5 | 14h50 | Codex | Aider pour la requête SQL fidélité R9 (email normalisé, séjours terminés) | Gardée | Petite correction sur la condition de date | Test : rakoto=2 séjours, faly=5, fidélité désactivée en haute saison |  |
+| 6 | 15h00 | Claude | Vérifier la règle R10, R11, R12 (meilleure remise, taxe, acompte) | Gardée | Aucune | Tests cas B, C, D, G : résultats corrects |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : pas d’erreur repérée ; vérifié avec des cas de test.
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : pas d’erreur repérée, j’ai vérifié avec des tests.
 2. Une chose comprise grâce à elle : le chevauchement se teste avec `debut < fin_autre AND fin > debut_autre`.
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R2 (disponibilité : une nuit en commun = conflit, arrivée le jour du départ = OK).
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R10 (on prend la remise la plus forte, et si égalité on garde la remise longue durée).
 
 ## Déclaration
 
