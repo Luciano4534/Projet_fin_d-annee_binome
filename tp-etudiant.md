@@ -52,7 +52,7 @@ Pour repartir d'une base neuve : supprimer le fichier `data/bungalows.sqlite`.
 ## 1.3 Démarrage
 
 ```bash
-composer install
+composer install 
 php -S localhost:8000 -t public    # page : http://localhost:8000
 ```
 
