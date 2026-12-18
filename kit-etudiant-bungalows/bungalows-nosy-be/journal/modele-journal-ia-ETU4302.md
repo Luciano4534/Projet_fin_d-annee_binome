@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
 **Nom et prénom :** ANDRIANOMENJANAHARY Fitia Manambina Luciano
-**Numéro étudiant :** ETU003881
-**Binôme avec :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881)
+**Numéro étudiant :** ETU004302
+**Binôme avec :** RALAIVAO Tiavina Ismael (ETU003881)
 
 ## Règle
 
@@ -19,17 +19,16 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 14:30 | Assistant IA (OpenCode) | Aide pour structurer la validation R1/R3/R4 et la route POST /devis | Modifiée | Messages adaptés, ordre des contrôles vérifié (date invalide seule, puis contrôles cumulables), noms ajustés | `php -l` + tests `curl` des 15 cas (date du jour 2026-12-18) |  |
+| 2 | 15:10 | Assistant IA (OpenCode) | Aide pour formuler les réponses Q1/Q2 dans NOTES.md | Modifiée | Réponse reformulée avec mes mots | Vérification avec le tableau des chevauchements et les cas 12/14/15 |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : proposition d'ordre de contrôles à ajuster ; repéré en comparant avec la règle « date invalide seule » et les jeux d'essai.
+2. Une chose comprise grâce à elle : la condition de chevauchement `arrivee < fin_autre AND depart > debut_autre`.
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R3, capacité = `adultes + ceil(enfants/2)` (2 enfants = 1 place).
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.
