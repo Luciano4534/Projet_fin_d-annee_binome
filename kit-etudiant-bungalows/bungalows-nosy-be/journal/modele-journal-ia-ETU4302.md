@@ -19,8 +19,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 14:30 | codex | Aide pour structurer la validation R1/R3/R4 et la route POST /devis | Modifiée | Messages adaptés, ordre des contrôles vérifié (date invalide seule, puis contrôles cumulables), noms ajustés | `php -l` + tests `curl` des 15 cas (date du jour 2026-12-18) | f41db33 |
-| 2 | 16:00 | codex | Aide pour  les règles R5/R6/R7 (saison, week-end, séjour minimal) | Modifiée | Vérification des bornes de saison et du calcul entier (arrondi 0,5 vers le haut), ajustement du message R7 | Vérification 180000/216000/324000 + 3 cas séjour minimal |  |
+| 1 | __:__ | codex | Aide pour structurer la validation R1/R3/R4 et la route POST /devis | Modifiée | Messages adaptés, ordre des contrôles vérifié (date invalide seule, puis contrôles cumulables), noms ajustés | `php -l` + tests `curl` des 15 cas (date du jour 2026-12-18) | f41db33 |
+| 2 | __:__ | codex | Aide pour  les règles R5/R6/R7 (saison, week-end, séjour minimal) | Modifiée | Vérification des bornes de saison et du calcul entier (arrondi 0,5 vers le haut), ajustement du message R7 | Vérification 180000/216000/324000 + 3 cas séjour minimal |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
