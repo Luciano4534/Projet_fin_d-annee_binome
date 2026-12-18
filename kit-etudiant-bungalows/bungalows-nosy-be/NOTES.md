@@ -53,6 +53,16 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
    Le jour du départ n'est pas une nuit occupée : le client libère le bungalow le matin. Le nouveau client peut donc arriver le même jour et occuper la nuit suivante. Exemple réel : un séjour du 10 au 14 occupe les nuits du 10, 11, 12, 13 ; un séjour du 14 au 16 occupe les nuits du 14 et 15. Il n'y a aucune nuit en commun, donc le bungalow est bien libre.
 
+3. **Différence entre « non cumulable » (R10) et « non applicable » (R9) ? (Q3)**
+
+   - Cas C (faly@exemple.mg, 7 nuits, février) : la remise fidélité (8 %) est **applicable** (pas de nuit en haute saison) mais aussi la remise longue durée (10 %). R10 interdit de cumuler : on garde la plus forte, donc la longue durée 10 % ; la fidélité est écartée au choix.
+   - Cas E (faly@exemple.mg, juillet, haute saison) : la remise fidélité est **non applicable** selon R9 car au moins une nuit est en haute saison. Elle n'entre même pas en comparaison.
+   Donc « non cumulable » = deux remises possibles mais une seule retenue ; « non applicable » = la remise fidélité est interdite par la condition de saison.
+
+4. **Pourquoi la taxe est de 28 000 Ar pour 14 nuits dans l'exemple F ? (Q4)**
+
+   R11 : la taxe est de 2 000 Ar par adulte et par nuit, comptée sur les **7 premières nuits seulement** (les enfants sont exonérés). Cas F : 2 adultes × 7 nuits taxées × 2 000 Ar = 28 000 Ar, même si le séjour dure 14 nuits.
+
 ## Bogue le plus instructif
 
 (à compléter)

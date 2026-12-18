@@ -53,10 +53,10 @@
   - [x] R10 : la plus forte remise, longue durée prioritaire en cas d'égalité
   - [x] R11 : taxe de 2 000 Ar par adulte et par nuit, sur les 7 premières nuits
   - [x] R12 : acompte de 30 % du net, arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours
-- [ ] **Ensemble** : compléter `POST /devis` (nuits, sous-total, remise, net, taxe, total, acompte, détail par nuit)
-- [ ] Tester les cas **A, B, C, D, D2, E, F, G, H** et les 3 cas de séjour minimal
-- [ ] **Q3 et Q4** dans `NOTES.md`
-- [ ] Relecture croisée, puis étiquette `niveau-2` et push
+- [x] **Ensemble** : compléter `POST /devis` (nuits, sous-total, remise, net, taxe, total, acompte, détail par nuit)
+- [x] Tester les cas **A, B, C, D, D2, E, F, G, H** et les 3 cas de séjour minimal
+- [x] **Q3 et Q4** dans `NOTES.md`
+- [x] Relecture croisée, puis étiquette `niveau-2` et push
 
 ## Niveau 3 : annulation et réservation sûre
 
