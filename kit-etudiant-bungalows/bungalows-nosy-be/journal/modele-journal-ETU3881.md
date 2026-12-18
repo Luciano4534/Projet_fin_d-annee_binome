@@ -24,6 +24,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 4 | 18/12 14h10 | 2 | R10 : prendre la remise la plus forte (si égalité, longue durée) |  | Cas G : 15% garde la priorité sur 8% | Comparaison simple |
 | 5 | 18/12 14h20 | 2 | R11 : taxe séjour (2 000 Ar / adulte / nuit, sur les 7 premières nuits) |  | Cas B : 2 adultes x 7 nuits = 28 000 Ar | Enfants non comptés |
 | 6 | 18/12 14h30 | 2 | R12 : acompte (30% du net arrondi au millier supérieur, max = net ; net entier si arrivée < 7 jours) |  | Cas B : acompte 288 000 Ar | Arrondi au millier supérieur |
+| 7 | 18/12 16h00 | 3 | R15 : réservation sûre (BEGIN IMMEDIATE, vérif dispo + insertion, COMMIT/ROLLBACK en try/finally), net/taxe/acompte enregistrés, route POST /reserver |  | Double réservation même séjour refusée (Ylang 2027-04-10→12) | Contrôles et devis refaits avant insertion |
+| 8 | 18/12 16h20 | 3 | Script `concurrence.php` : 2 connexions SQLite, (a) sans verrou => double réservation, (b) avec BEGIN IMMEDIATE => seconde refusée |  | `php concurrence.php` : 2 réservations puis 1 seule | `busy_timeout` pour rendre la preuve observable |
+| 9 | 18/12 16h40 | 3 | Tests niveau 3 (réservation/annulation) |  | Rakoto (27/12,03/01,05/01) et Vanille HS 10→15/08/2027 (13/07,28/07,06/08,07/08) conformes ; double annulation, annulation au départ, recréation après annulation, R9 annulé/futur non compté | Base réinitialisée entre cas |
 
 ## Relectures croisées
 

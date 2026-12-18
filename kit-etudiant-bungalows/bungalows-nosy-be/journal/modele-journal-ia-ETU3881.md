@@ -25,6 +25,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 4 | 14h35 | Claude | Expliquer comment calculer la remise longue durée R8 | Gardée | Aucune | Test : 7 nuits => 10%, 14 nuits => 15% |  |
 | 5 | 14h50 | Codex | Aider pour la requête SQL fidélité R9 (email normalisé, séjours terminés) | Gardée | Petite correction sur la condition de date | Test : rakoto=2 séjours, faly=5, fidélité désactivée en haute saison |  |
 | 6 | 15h00 | Claude | Vérifier la règle R10, R11, R12 (meilleure remise, taxe, acompte) | Gardée | Aucune | Tests cas B, C, D, G : résultats corrects |  |
+| 7 | 16h10 | Codex (opencode/iceman-free) | Vérifier l'implémentation R15 (BEGIN IMMEDIATE, try/finally, enregistrement net/taxe/acompte, route /reserver) | Gardée | Aucune | Relecture code + test double réservation refusée |  |
+| 8 | 16h25 | Codex (opencode/iceman-free) | Générer le script `concurrence.php` avec deux connexions SQLite (sans verrou puis BEGIN IMMEDIATE) | Modifiée | Ajout `busy_timeout=50` pour éviter l'attente bloquante et rendre la preuve lisible | Exécution `php concurrence.php` : 2 réservations sans verrou, 1 seule avec verrou |  |
+| 9 | 16h45 | Codex (opencode/iceman-free) | Exécuter les jeux d'essai du niveau 3 (annulations Rakoto/haute saison, refus, recréation, R9) | Gardée | Aucune | Script PHP de test sur base réinitialisée : tous résultats conformes à l'énoncé |  |
 
 ## Bilan personnel (trois à cinq lignes)
 
