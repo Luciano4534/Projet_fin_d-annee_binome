@@ -32,9 +32,16 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Table de décision de l'annulation
 
-| Jours avant l'arrivée | Hors haute saison | Haute saison |
-|---|---|---|
-| | | |
+Règle : nombre de jours = `arrivee - date_annulation` (jours calendaires). R14 : si la **nuit d'arrivée** est en haute saison (coeff. 150), les seuils sont doublés (seule la nuit d'arrivée compte).
+
+| Jours avant l'arrivée (hors haute saison) | Jours avant l'arrivée (haute saison, arrivée) | Pénalité (% du net) | Remboursement | Reste dû |
+|---|---:|---:|---|---|
+| >= 14 jours | >= 28 jours | 0 % | `max(0, versé - pénalité)` = versé | `max(0, pénalité - versé)` = 0 |
+| 7 à 13 jours | 14 à 27 jours | 30 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
+| 2 à 6 jours | 4 à 13 jours | 70 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
+| 0 à 1 jour, ou arrivée dépassée | 0 à 3 jours, ou arrivée dépassée | 100 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
+
+*Pénalité arrondie à l'ariary le plus proche (0,5 vers le haut). Date d'annulation >= départ : refus (séjour terminé).*
 
 ## Réponses aux questions
 

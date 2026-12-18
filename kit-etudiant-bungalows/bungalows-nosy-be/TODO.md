@@ -60,13 +60,13 @@
 
 ## Niveau 3 : annulation et réservation sûre
 
-- [ ] **ETU004302** : annulation
-  - [ ] Table de décision dans `NOTES.md` (un palier par ligne, 2 saisons)
-  - [ ] R13 : pénalité en % du net, remboursement = `max(0, versé − pénalité)`, reste dû = `max(0, pénalité − versé)`
-  - [ ] R14 : seuils doublés si la nuit d'**arrivée** est de haute saison
-  - [ ] Suppression logique : statut `ANNULEE`, enregistrement de la pénalité, du remboursement et de la date
-  - [ ] Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ
-  - [ ] Route `POST /annuler/@id`
+- [x] **ETU004302** : annulation
+  - [x] Table de décision dans `NOTES.md` (un palier par ligne, 2 saisons)
+  - [x] R13 : pénalité en % du net, remboursement = `max(0, versé − pénalité)`, reste dû = `max(0, pénalité − versé)`
+  - [x] R14 : seuils doublés si la nuit d'**arrivée** est de haute saison
+  - [x] Suppression logique : statut `ANNULEE`, enregistrement de la pénalité, du remboursement et de la date
+  - [x] Refus : réservation inconnue, déjà annulée, date d'annulation ≥ départ
+  - [x] Route `POST /annuler/@id`
 - [ ] **ETU003881** : réservation sûre
   - [ ] R15 : `BEGIN IMMEDIATE`, vérification de disponibilité et insertion, puis `COMMIT` ou `ROLLBACK` dans **tous** les cas (`try/finally`)
   - [ ] Enregistrer net, taxe et acompte (considéré comme versé)
