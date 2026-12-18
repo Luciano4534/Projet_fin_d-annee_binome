@@ -39,7 +39,7 @@
 - [x] **Q2** dans `NOTES.md`
 - [x] Relecture croisée, puis étiquette `niveau-1` et `git push --tags`
 
-## Niveau 2 : tarification
+## Niveau 2 : tarification 
 
 - [ ] **Ensemble** : écrire sur papier l'ordre de calcul et fixer les signatures des méthodes
 - [ ] **ETU004302** : saisons, week-end, séjour minimal
