@@ -48,7 +48,7 @@
   - [x] Vérifier : 180 000 / 216 000 / 324 000
   - [x] R7 : séjour minimal (5 nuits entre le 24/12 et le 1/01, sinon 3 nuits si haute saison, sinon 1)
 - [ ] **ETU003881** : remises, taxe, acompte
-  - [ ] R8 : remise de longue durée (10 % à partir de 7 nuits, 15 % à partir de 14)
+  - [x] R8 : remise de longue durée (10 % à partir de 7 nuits, 15 % à partir de 14)
   - [ ] R9 : fidélité en SQL (courriel normalisé, séjours `CONFIRMEE` terminés), désactivée si une nuit est de haute saison
   - [ ] R10 : la plus forte remise, longue durée prioritaire en cas d'égalité
   - [ ] R11 : taxe de 2 000 Ar par adulte et par nuit, sur les 7 premières nuits
