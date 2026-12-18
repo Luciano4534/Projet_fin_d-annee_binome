@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881, A) et RALAIVAO Tiavina Ismael (ETU004302, B)
+**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881, B) et RALAIVAO Tiavina Ismael (ETU004302, A)
 **Groupe / classe :** B / P18
 
 ## Répartition du travail
@@ -32,16 +32,9 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Table de décision de l'annulation
 
-Règle : nombre de jours = `arrivee - date_annulation` (jours calendaires). R14 : si la **nuit d'arrivée** est en haute saison (coeff. 150), les seuils sont doublés (seule la nuit d'arrivée compte).
-
-| Jours avant l'arrivée (hors haute saison) | Jours avant l'arrivée (haute saison, arrivée) | Pénalité (% du net) | Remboursement | Reste dû |
-|---|---:|---:|---|---|
-| >= 14 jours | >= 28 jours | 0 % | `max(0, versé - pénalité)` = versé | `max(0, pénalité - versé)` = 0 |
-| 7 à 13 jours | 14 à 27 jours | 30 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
-| 2 à 6 jours | 4 à 13 jours | 70 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
-| 0 à 1 jour, ou arrivée dépassée | 0 à 3 jours, ou arrivée dépassée | 100 % | `max(0, versé - pénalité)` | `max(0, pénalité - versé)` |
-
-*Pénalité arrondie à l'ariary le plus proche (0,5 vers le haut). Date d'annulation >= départ : refus (séjour terminé).*
+| Jours avant l'arrivée | Hors haute saison | Haute saison |
+|---|---|---|
+| | | |
 
 ## Réponses aux questions
 
@@ -59,16 +52,6 @@ Règle : nombre de jours = `arrivee - date_annulation` (jours calendaires). R14 
 2. **Pourquoi accepter une arrivée le jour d'un départ ? (Q2)**
 
    Le jour du départ n'est pas une nuit occupée : le client libère le bungalow le matin. Le nouveau client peut donc arriver le même jour et occuper la nuit suivante. Exemple réel : un séjour du 10 au 14 occupe les nuits du 10, 11, 12, 13 ; un séjour du 14 au 16 occupe les nuits du 14 et 15. Il n'y a aucune nuit en commun, donc le bungalow est bien libre.
-
-3. **Différence entre « non cumulable » (R10) et « non applicable » (R9) ? (Q3)**
-
-   - Cas C (faly@exemple.mg, 7 nuits, février) : la remise fidélité (8 %) est **applicable** (pas de nuit en haute saison) mais aussi la remise longue durée (10 %). R10 interdit de cumuler : on garde la plus forte, donc la longue durée 10 % ; la fidélité est écartée au choix.
-   - Cas E (faly@exemple.mg, juillet, haute saison) : la remise fidélité est **non applicable** selon R9 car au moins une nuit est en haute saison. Elle n'entre même pas en comparaison.
-   Donc « non cumulable » = deux remises possibles mais une seule retenue ; « non applicable » = la remise fidélité est interdite par la condition de saison.
-
-4. **Pourquoi la taxe est de 28 000 Ar pour 14 nuits dans l'exemple F ? (Q4)**
-
-   R11 : la taxe est de 2 000 Ar par adulte et par nuit, comptée sur les **7 premières nuits seulement** (les enfants sont exonérés). Cas F : 2 adultes × 7 nuits taxées × 2 000 Ar = 28 000 Ar, même si le séjour dure 14 nuits.
 
 ## Bogue le plus instructif
 
