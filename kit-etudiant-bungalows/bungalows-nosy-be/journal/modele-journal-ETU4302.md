@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RALAIVAO Tiavina Ismael 
+**Numéro étudiant :** ETU004302
+**Binôme avec :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881)
 
 ## Mode d'emploi
 
