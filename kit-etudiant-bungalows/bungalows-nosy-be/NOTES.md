@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (A) et RALAIVAO Tiavina Ismael (B)
+**Groupe / classe :*B/P18*
 
 ## Répartition du travail
 
