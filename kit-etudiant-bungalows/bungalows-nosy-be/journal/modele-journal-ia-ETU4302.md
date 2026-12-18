@@ -20,7 +20,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 14:30 | Assistant IA (OpenCode) | Aide pour structurer la validation R1/R3/R4 et la route POST /devis | Modifiée | Messages adaptés, ordre des contrôles vérifié (date invalide seule, puis contrôles cumulables), noms ajustés | `php -l` + tests `curl` des 15 cas (date du jour 2026-12-18) |  |
-| 2 | 15:10 | Assistant IA (OpenCode) | Aide pour formuler les réponses Q1/Q2 dans NOTES.md | Modifiée | Réponse reformulée avec mes mots | Vérification avec le tableau des chevauchements et les cas 12/14/15 |  |
+| 2 | 15:10 | Assistant IA (OpenCode) | Aide pour formuler les réponses Q1/Q2 dans NOTES.md | Modifiée | Réponse reformulée avec mes mots | Vérification avec le tableau des chevauchements et les cas 12/14/15 | f41db33  |
 
 ## Bilan personnel (trois à cinq lignes)
 
