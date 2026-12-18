@@ -1,6 +1,6 @@
 # Notes du binôme
 
-**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU004302, A) et RALAIVAO Tiavina Ismael (ETU003881, B)
+**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881, A) et RALAIVAO Tiavina Ismael (ETU004302, B)
 **Groupe / classe :** B / P18
 
 ## Répartition du travail

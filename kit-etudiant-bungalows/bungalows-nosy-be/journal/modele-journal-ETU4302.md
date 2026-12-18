@@ -1,8 +1,8 @@
 # Journal de bord individuel
 
-**Nom et prénom :** RALAIVAO Tiavina Ismael 
+**Nom et prénom :** ANDRIANOMENJANAHARY Fitia Manambina Luciano
 **Numéro étudiant :** ETU004302
-**Binôme avec :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU003881)
+**Binôme avec :** RALAIVAO Tiavina Ismael (ETU003881)
 
 ## Mode d'emploi
 
@@ -18,9 +18,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 14:30 | 1 | Ajout de la validation de la demande R1/R3/R4 (`src/ValidationDemande.php`) |  | Cas 5 date invalide ; cas 6 départ = arrivée ; cas 7 > 30 nuits ; cas 8 arrivée passée | Date invalide renvoyée seule |
+| 2 | 18/12 14:45 | 1 | Ajout des contrôles adulte/capacité/bungalow inexistant dans la validation |  | Cas 1 capacité 3>2 ; cas 3 capacité 5>4 ; cas 4 adulte manquant | Durée/adulte/capacité cumulables |
+| 3 | 18/12 15:00 | 1 | Ajout de la route `POST /devis` dans `public/index.php` (validation + appel disponibilité) |  | Cas 2,12,14,15 : demande acceptable ; cas 9-11,13 : indisponible | Disponibilité vérifiée seulement si demande valide |
 
 ## Relectures croisées
 
@@ -28,7 +28,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 |  | Vérifier la requête SQL unique (conflits réservation CONFIRMEE + fermeture) et le paramètre `ignorerReservationId` |  |
 | 2 | | | |
 | 3 | | | |
 
@@ -36,6 +36,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
+| 1 | `niveau-1` |  |
 | 2 | `niveau-2` | |
 | 3 | `niveau-3` | |
