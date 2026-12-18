@@ -51,8 +51,8 @@
   - [x] R8 : remise de longue durée (10 % à partir de 7 nuits, 15 % à partir de 14)
   - [x] R9 : fidélité en SQL (courriel normalisé, séjours `CONFIRMEE` terminés), désactivée si une nuit est de haute saison
   - [x] R10 : la plus forte remise, longue durée prioritaire en cas d'égalité
-  - [ ] R11 : taxe de 2 000 Ar par adulte et par nuit, sur les 7 premières nuits
-  - [ ] R12 : acompte de 30 % du net, arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours
+  - [x] R11 : taxe de 2 000 Ar par adulte et par nuit, sur les 7 premières nuits
+  - [x] R12 : acompte de 30 % du net, arrondi au millier supérieur, plafonné au net ; net entier si arrivée dans moins de 7 jours
 - [ ] **Ensemble** : compléter `POST /devis` (nuits, sous-total, remise, net, taxe, total, acompte, détail par nuit)
 - [ ] Tester les cas **A, B, C, D, D2, E, F, G, H** et les 3 cas de séjour minimal
 - [ ] **Q3 et Q4** dans `NOTES.md`
