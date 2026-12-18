@@ -1,25 +1,34 @@
 # Notes du binôme
 
-**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (A) et RALAIVAO Tiavina Ismael (B)
-**Groupe / classe :*B/P18*
+**Binôme :** ANDRIANOMENJANAHARY Fitia Manambina Luciano (ETU004302, A) et RALAIVAO Tiavina Ismael (ETU003881, B)
+**Groupe / classe :** B / P18
 
 ## Répartition du travail
 
-| Niveau | Personne A | Personne B |
+| Niveau | Personne A (ETU004302) | Personne B (ETU003881) |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande (R1, R3, R4) | Disponibilité (R2) |
+| 2 | Saisons, week-end, séjour minimal (R5 à R7) | Remises, taxe, acompte (R8 à R12) |
+| 3 | Annulation (R13, R14) | Réservation sûre (R9, R15) |
 
 ## Architecture choisie
 
 Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
+- `Bungalows\Base` : ouvre la connexion SQLite (fichier ou mémoire) et initialise le schéma/seed.
+- `Bungalows\Dates` : utilitaires de dates (lecture/validation `AAAA-MM-JJ`, écart en jours, ajout, liste des nuits).
+- `Bungalows\ValidationDemande` : contrôle la validité d'une demande (R1 dates, R3 capacité, R4 durée/adulte, bungalow existant) et retourne la liste des refus.
+- `Bungalows\Disponibilite` : vérifie la disponibilité d'un bungalow (R2) avec une seule requête SQL de comptage des conflits (réservations CONFIRMEE + fermetures), avec option d'ignorer une réservation.
+
 ## Cas limites repérés (au moins 5)
 
 | N° | Exigence | Cas limite | Décision prise | Comment vérifié |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R2 | Arrivée le jour du départ précédent (14→16 après 10→14) | Pas de conflit : le départ n'est pas une nuit (`arrivee < fin_autre AND depart > debut_autre` est faux) | Cas 12 : Ylang 16→18/01/2027 accepté |
+| 2 | R2 | Départ le jour du début de fermeture | Pas de conflit : la fermeture commence le jour du départ | Cas 14 : Vanille 27/02→01/03/2027 accepté |
+| 3 | R2 | Arrivée le jour de fin de fermeture (`fin` exclu) | Pas de conflit : `fin` est le premier jour de réouverture | Cas 15 : Vanille 08→10/03/2027 accepté |
+| 4 | R1 | Date invalide (ex. 30 février) | Seul le refus « Date invalide » est affiché, les autres contrôles ne sont pas faits | Cas 5 testé avec `curl` |
+| 5 | R3 | Capacité avec enfants (2 enfants = 1 place, arrondi supérieur) | Places = `adultes + intdiv(enfants + 1, 2)` comparé à la capacité | Cas 1 (2+1=3>2 refus), cas 2 (2+2=4 ok), cas 3 (2+3=5>4 refus) |
 
 ## Table de décision de l'annulation
 
@@ -29,9 +38,21 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. 
-2. 
+1. **Tableau des chevauchements (Q1)**
+
+   | Période 1 | Période 2 | Chevauchement ? |
+   |---|---|---|
+   | 10 → 14 janvier | 14 → 16 janvier | Non (le départ du 1er est le jour d'arrivée du 2e, aucune nuit commune) |
+   | 10 → 14 janvier | 13 → 15 janvier | Oui (la nuit du 13 est en commun) |
+   | 10 → 20 janvier | 12 → 13 janvier | Oui (la nuit du 12 est en commun, le 2e séjour est inclus) |
+   | 10 → 12 janvier | 10 → 12 janvier | Oui (mêmes nuits : 10 et 11) |
+
+   **Condition unique (deux comparaisons)** : deux séjours se chevauchent si `debut1 < fin2 AND fin1 > debut2` (avec `debut` = arrivée incluse, `fin` = départ exclu). En SQL pour une demande `[arrivee, depart)` : `arrivee < fin_autre AND depart > debut_autre`.
+
+2. **Pourquoi accepter une arrivée le jour d'un départ ? (Q2)**
+
+   Le jour du départ n'est pas une nuit occupée : le client libère le bungalow le matin. Le nouveau client peut donc arriver le même jour et occuper la nuit suivante. Exemple réel : un séjour du 10 au 14 occupe les nuits du 10, 11, 12, 13 ; un séjour du 14 au 16 occupe les nuits du 14 et 15. Il n'y a aucune nuit en commun, donc le bungalow est bien libre.
 
 ## Bogue le plus instructif
 
-Cinq lignes : le symptôme, la cause, la correction.
+(à compléter)
