@@ -5,7 +5,9 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\Tarif;
 use Bungalows\ValidationDemande;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -65,16 +67,21 @@ Flight::route('POST /devis', function (): void {
 
     $erreurs = ValidationDemande::erreurs($d, $bungalow, $jour);
 
-    // R2 : disponibilité vérifiée seulement si la demande est valide.
+    // R2 et R7 : contrôlés seulement si la demande est valide (peuvent se cumuler).
     if ($erreurs === [] && $bungalow !== null) {
         if (!Disponibilite::estDisponible($db, (int) $bungalow['id'], $d['arrivee'], $d['depart'])) {
             $erreurs[] = 'Bungalow indisponible pour cette période (réservation confirmée ou fermeture).';
         }
+        $errMin = Tarif::erreurSejourMinimal($d['arrivee'], $d['depart']);
+        if ($errMin !== null) {
+            $erreurs[] = $errMin;
+        }
     }
 
-    $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
     if ($erreurs === []) {
-        $resultat['lignes'] = [['Statut', 'Demande acceptable.']];
+        $resultat = Devis::calculer($db, $bungalow, $d, $jour);
+    } else {
+        $resultat = ['erreurs' => $erreurs, 'lignes' => [], 'detail' => [], 'reservable' => false];
     }
 
     page(['saisie' => $d, 'resultat' => $resultat, 'jour' => $jour]);
