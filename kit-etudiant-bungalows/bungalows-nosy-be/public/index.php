@@ -8,6 +8,7 @@ use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Devis;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\Tarif;
 use Bungalows\ValidationDemande;
 
@@ -97,7 +98,18 @@ Flight::route('POST /annuler/@id', function (int $id): void {
     page(['message' => ['type' => $type, 'texte' => $res['message']], 'jour' => $jour]);
 });
 
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /reserver       enregistre la réservation
+Flight::route('POST /reserver', function (): void {
+    $db = Base::ouvrir();
+    $d = demande();
+    $jour = jourDuFormulaire();
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $d['id_bungalow']]);
+    $bungalow = $stmt->fetch() ?: null;
+
+    $res = Reservation::enregistrer($db, $bungalow, $d, $jour);
+    $type = $res['ok'] ? 'ok' : 'erreur';
+    page(['message' => ['type' => $type, 'texte' => $res['message']], 'saisie' => $d, 'jour' => $jour]);
+});
 
 Flight::start();
